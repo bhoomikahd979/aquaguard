@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaGuard - River Pollution Awareness</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🌊 AquaGuard</h1>
+    <p>Protect Rivers, Protect Life</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/?page=learn">Learn</a>
+    <a href="/?page=types">Pollution Types</a>
+    <a href="/?page=guide">Waste Guide</a>
+    <a href="/?page=assistant">AI Assistant</a>
+    <a href="/?page=report">Report</a>
+    <a href="/?page=quiz">Quiz</a>
+    <a href="/?page=challenges">Challenges</a>
+    <a href="/dashboard">Dashboard</a>
+
+    {% if session.get('username') %}
+        <span>Welcome, {{ session.get('username') }}</span>
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/?page=login">Login</a>
+        <a href="/?page=register">Register</a>
+    {% endif %}
+</nav>
+
+<main>
+
+{% if page == "home" %}
+
+<section class="hero">
+    <h2>Save Rivers, Save Our Future</h2>
+    <p>Discover how river pollution affects our environment and learn how you can make a difference.</p>
+    <a class="btn" href="/?page=learn">Explore Now</a>
+</section>
+
+<section>
+    <h2>Welcome to AquaGuard</h2>
+    <p>AquaGuard is a river pollution awareness system that helps people understand water pollution, learn preventive measures and participate in environmental activities.</p>
+</section>
+
+<div class="cards">
+    <div class="card">
+        <h3>📚 Learn</h3>
+        <p>Understand river pollution and its effects.</p>
+    </div>
+    <div class="card">
+        <h3>🤖 AI Assistant</h3>
+        <p>Ask questions about water conservation.</p>
+    </div>
+    <div class="card">
+        <h3>📝 Report</h3>
+        <p>Submit information about pollution you observe.</p>
+    </div>
+</div>
+
+ 
+{% elif page == "learn" %}
+
+<section class="learn-page">
+
+    <h2>Learn About River Pollution</h2>
+    <p class="intro">
+        Rivers are essential for life. They provide drinking water,
+        support wildlife and help maintain the environment.
+        Learn how pollution affects our rivers and how we can protect them.
+    </p>
+
+    <h2>1. What is River Pollution?</h2>
+
+    <img class="learn-banner"
+         src="https://assets.4cdn.hu/kraken/7L8f1ujtStp41Z212ms-xxl.jpeg"
+         alt="River covered with plastic waste">
+
+    <p>
+        River pollution occurs when harmful substances such as plastic,
+        chemicals, sewage and industrial waste enter rivers.
+        These substances reduce water quality and harm aquatic life.
+        Polluted water can also create health risks for humans.
+    </p>
+
+    <h2>2. Types of River Pollution</h2>
+
+    <div class="learn-grid">
+
+        <div class="learn-card">
+            <img src="https://assets.4cdn.hu/kraken/7L8f1ujtStp41Z212ms-xxl.jpeg"
+                 alt="Plastic waste in a river">
+            <h3>Plastic Pollution</h3>
+            <p>
+                Plastic bags, bottles and wrappers enter rivers
+                through improper waste disposal. Plastic can remain
+                in the environment for a long time and break into
+                tiny particles called microplastics.
+            </p>
+        </div>
+
+        <div class="learn-card">
+            <img src="https://static.wixstatic.com/media/f8d288_422a0edf78004bd3be08597ed81cd3be~mv2.png/v1/fill/w_454%2Ch_454%2Cfp_0.50_0.50%2Cq_95%2Cenc_avif%2Cquality_auto/f8d288_422a0edf78004bd3be08597ed81cd3be~mv2.webp"
+                 alt="Industrial waste entering a river">
+            <h3>Industrial Pollution</h3>
+            <p>
+                Factories may release untreated wastewater containing
+                harmful chemicals and heavy metals into water bodies.
+                This can damage aquatic ecosystems.
+            </p>
+        </div>
+
+        <div class="learn-card">
+            <img src="https://gumlet.assettype.com/magazine-watertoday/2021-03/d878f832-1183-421b-a0f5-47e92e1ebb22/17_rivers_in_Karnataka_polluted.jpg?auto=format%2Ccompress&enlarge=true&ogImage=true&w=1200"
+                 alt="Wastewater flowing into a river">
+            <h3>Sewage Pollution</h3>
+            <p>
+                Domestic wastewater from toilets, kitchens and
+                bathrooms can enter rivers without proper treatment.
+                It may contain harmful microorganisms and organic waste.
+            </p>
+        </div>
+
+    </div>
+
+    <h2>3. Major Causes of River Pollution</h2>
+
+    <ul class="learn-list">
+        <li><b>Improper waste disposal:</b> Throwing plastic and garbage into rivers.</li>
+        <li><b>Industrial discharge:</b> Releasing untreated factory wastewater.</li>
+        <li><b>Domestic sewage:</b> Discharging household wastewater without treatment.</li>
+        <li><b>Agricultural runoff:</b> Rainwater carrying fertilizers and pesticides into rivers.</li>
+        <li><b>Religious and social activities:</b> Dumping non-biodegradable materials into water bodies.</li>
+    </ul>
+
+    <h2>4. Effects on Aquatic Life</h2>
+
+    <img class="learn-banner"
+         src="https://sohanews.sohacdn.com/160588918557773824/2023/2/4/photo-1-1675492192934249098303.jpg"
+         alt="Fish affected by water pollution">
+
+    <p>
+        River pollution affects fish, plants and other organisms.
+        Some pollutants reduce the oxygen available in water.
+        Toxic substances can poison aquatic animals, damage habitats
+        and disturb the natural food chain.
+    </p>
+
+    <h2>5. How Can We Prevent River Pollution?</h2>
+
+    <img class="learn-banner"
+         src="https://img.etimg.com/photo/msid-69702641%2Cimgsize-261019/1.jpg"
+         alt="Volunteers cleaning a riverbank">
+
+    <ul class="learn-list">
+        <li>Never throw plastic or garbage into rivers.</li>
+        <li>Use dustbins and separate recyclable waste.</li>
+        <li>Ensure sewage and industrial wastewater are treated.</li>
+        <li>Reduce the use of single-use plastics.</li>
+        <li>Participate in river and lake cleaning activities.</li>
+        <li>Spread awareness about water conservation.</li>
+    </ul>
+
+    <h2>6. Interesting Facts</h2>
+
+    <div class="fact-box">
+        <p>💧 Microplastics are tiny plastic particles smaller than 5 mm.</p>
+        <p>🐟 Water pollution can affect fish and other aquatic organisms.</p>
+        <p>🌱 Wetlands and healthy river ecosystems help support biodiversity.</p>
+        <p>♻️ Recycling and responsible waste disposal help reduce plastic pollution.</p>
+    </div>
+
+    <h2>Be a River Protector!</h2>
+    <p>
+        Every small action matters. Save water, avoid littering,
+        reduce plastic use and encourage others to keep rivers clean.
+    </p>
+
+    <a href="/?page=report" class="learn-button">
+        Report River Pollution
+    </a>
+
+</section>
+ 
+
+
+{% elif page == "types" %}
+
+<section>
+    <h2>Types of River Pollution</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Plastic Pollution</h3>
+            <p>Plastic bags and bottles enter rivers and harm aquatic animals.</p>
+        </div>
+
+        <div class="card">
+            <h3>Chemical Pollution</h3>
+            <p>Industrial chemicals contaminate river water.</p>
+        </div>
+
+        <div class="card">
+            <h3>Biological Pollution</h3>
+            <p>Bacteria and harmful microorganisms can contaminate water.</p>
+        </div>
+
+        <div class="card">
+            <h3>Agricultural Pollution</h3>
+            <p>Fertilizers and pesticides flow into rivers.</p>
+        </div>
+    </div>
+</section>
+
+{% elif page == "guide" %}
+
+<section>
+    <h2>Waste Management Guide</h2>
+
+    <h3>Do's</h3>
+    <ul>
+        <li>Dispose of waste in proper bins.</li>
+        <li>Reduce single-use plastic.</li>
+        <li>Recycle materials whenever possible.</li>
+        <li>Participate in river-cleaning activities.</li>
+    </ul>
+
+    <h3>Don'ts</h3>
+    <ul>
+        <li>Do not throw garbage into rivers.</li>
+        <li>Do not pour chemicals into drains.</li>
+        <li>Do not dump plastic waste near water bodies.</li>
+    </ul>
+</section>
+
+{% elif page == "assistant" %}
+
+<section>
+    <h2>🤖 AquaGuard AI Assistant</h2>
+    <p>Ask anything related to river pollution and water conservation.</p>
+
+    <form action="/ask" method="POST">
+        <textarea name="question" placeholder="Ask your question..." required>{{ question or '' }}</textarea>
+        <button type="submit">Ask AI</button>
+    </form>
+
+    {% if answer %}
+        <div class="answer">
+            <h3>AI Response</h3>
+            <p>{{ answer }}</p>
+        </div>
+    {% endif %}
+</section>
+
+{% elif page == "report" %}
+
+<section>
+    <h2>Report River Pollution</h2>
+    <p>Submit details about pollution you have observed.</p>
+
+    <form action="/report" method="POST">
+        <label>Location</label>
+        <input type="text" name="location" placeholder="Enter river or location name" required>
+
+        <label>Pollution Type</label>
+        <select name="pollution_type" required>
+            <option value="">Select pollution type</option>
+            <option>Plastic Waste</option>
+            <option>Industrial Waste</option>
+            <option>Sewage</option>
+            <option>Chemical Pollution</option>
+            <option>Other</option>
+        </select>
+
+        <label>Description</label>
+        <textarea name="description" placeholder="Describe the pollution..." required></textarea>
+
+        <button type="submit">Submit Report</button>
+    </form>
+</section>
+
+ 
+{% elif page == "quiz" %}
+
+<section>
+    <h2>River Pollution Quiz</h2>
+    <p>Answer all three questions and submit to see your score.</p>
+
+    <form id="quizForm" action="/quiz" method="POST">
+
+        <p><b>1. Which of these causes river pollution?</b></p>
+        <label>
+            <input type="radio" name="q1" value="1" required>
+            Plastic waste
+        </label>
+        <label>
+            <input type="radio" name="q1" value="0">
+            Planting trees
+        </label>
+
+        <p><b>2. What should we do with plastic waste?</b></p>
+        <label>
+            <input type="radio" name="q2" value="0" required>
+            Throw it into rivers
+        </label>
+        <label>
+            <input type="radio" name="q2" value="1">
+            Recycle it properly
+        </label>
+
+        <p><b>3. Which pollution harms aquatic animals?</b></p>
+        <label>
+            <input type="radio" name="q3" value="1" required>
+            Water pollution
+        </label>
+        <label>
+            <input type="radio" name="q3" value="0">
+            Noise-free surroundings
+        </label>
+
+        <input type="hidden" name="score" id="score">
+
+        <button type="submit">Submit Quiz</button>
+
+    </form>
+</section>
+{% if submitted %}
+    <div class="answer">
+        <h3>Quiz Submitted Successfully!</h3>
+        <p>Your score: {{ score }} / 3</p>
+    </div>
+{% endif %}
+
+{% elif page == "challenges" %}
+
+<section>
+    <h2>Environmental Challenges</h2>
+    <p>Complete simple activities to help protect the environment.</p>
+
+    {% for challenge in [
+        "Avoid single-use plastic today",
+        "Save water at home",
+        "Dispose of waste properly",
+        "Spread awareness about river pollution"
+    ] %}
+
+    <div class="card">
+        <h3>{{ challenge }}</h3>
+        <form action="/challenge" method="POST">
+            <input type="hidden" name="challenge_name" value="{{ challenge }}">
+            <button type="submit">Mark as Completed</button>
+        </form>
+    </div>
+
+    {% endfor %}
+</section>
+
+{% elif page == "dashboard" %}
+
+<section>
+    <h2>AquaGuard Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Registered Users</h3>
+            <p>{{ users }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pollution Reports</h3>
+            <p>{{ reports }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Quiz Attempts</h3>
+            <p>{{ quizzes }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Completed Challenges</h3>
+            <p>{{ challenges }}</p>
+        </div>
+    </div>
+</section>
+
+{% elif page == "login" %}
+
+<section>
+    <h2>Login</h2>
+
+    <form action="/login" method="POST">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+{% elif page == "register" %}
+
+<section>
+    <h2>Create an Account</h2>
+
+    <form action="/register" method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Register</button>
+    </form>
+</section>
+
+{% else %}
+
+<section>
+    <h2>Page not found</h2>
+    <a href="/">Return Home</a>
+</section>
+
+{% endif %}
+
+</main>
+
+<footer>
+    <p>© 2026 AquaGuard | Protect Water, Protect Life 🌊</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
